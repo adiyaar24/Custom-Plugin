@@ -1,0 +1,38 @@
+apiVersion: backstage.io/v1alpha1
+kind: Plugin
+metadata:
+  name: harness-additional-info
+  description: Custom plugin for rendering object metadata in Harness IDP
+spec:
+  type: frontend-plugin
+  lifecycle: production
+  owner: platform-team
+  
+  # Plugin installation instructions
+  installation:
+    npm:
+      package: "@internal/harness-additional-info-plugin"
+      version: "1.0.0"
+  
+  # Component exports
+  exports:
+    - name: HarnessAdditionalInfoCard
+      type: EntityCardExtension
+      description: "Renders object metadata as expandable cards"
+      
+  # Configuration
+  config:
+    schema:
+      type: object
+      properties:
+        metadataPath:
+          type: string
+          description: "Optional metadata path to render (e.g., 'sonarqube' or 'customData.metrics')"
+        title:
+          type: string
+          default: "Additional Information"
+          description: "Card title"
+        maxLevel:
+          type: number
+          default: 3
+          description: "Maximum nesting level for objects"
